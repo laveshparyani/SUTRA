@@ -15,6 +15,9 @@ class Base(DeclarativeBase):
 engine = create_engine(
     settings.database_url,
     connect_args={"check_same_thread": False} if settings.database_url.startswith("sqlite") else {},
+    # hosted Postgres drops idle connections when it scales to zero; test each
+    # pooled connection before use so the first request after a pause works
+    pool_pre_ping=True,
 )
 
 if settings.database_url.startswith("sqlite"):
