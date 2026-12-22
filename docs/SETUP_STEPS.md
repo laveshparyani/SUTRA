@@ -25,8 +25,12 @@ compromise.
 
 1. Sign up at https://render.com with your **GitHub account** (no card).
 2. **New → Blueprint** → select `laveshparyani/SUTRA` → Render reads
-   `render.yaml` and proposes `sutra-central` plus a free Postgres database.
-3. It will prompt for the three values marked `sync: false`. Set strong ones:
+   `render.yaml` and proposes `sutra-central`. The database is external, because
+   Render deletes free Postgres instances after about 30 days: create a free
+   project at https://neon.com (Singapore region) and copy its direct
+   (non-pooled) connection string.
+3. It will prompt for the values marked `sync: false`. Paste the connection
+   string into `SUTRA_DB_URL`, and set strong passwords:
 
    | Variable | Value |
    |---|---|
