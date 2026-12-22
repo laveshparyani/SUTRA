@@ -49,6 +49,9 @@ If the URL differs from `sutra-central.onrender.com`, update
 **Then tell me the URL** and I will verify health, roles, and the security
 checks against the live host.
 
+**New, empty database?** `python scripts/restore_from_exports.py` reloads the camera
+registry and recorded plate reads from `submission/`.
+
 ## Step 2 — Point your PC at it as an edge node (2 min)
 
 Create `C:\Users\Admin\Desktop\SUTRA\backend\.env`:
