@@ -35,6 +35,9 @@ services:
         sync: false
       - key: SUTRA_CORS_ORIGINS
         value: '["https://sutra-central.onrender.com"]'
+      # keep the recorded hackathon data; 0 turns off age-based pruning
+      - key: SUTRA_DETECTION_RETENTION_DAYS
+        value: "0"
       - key: PYTHON_VERSION
         value: "3.13.4"
 
